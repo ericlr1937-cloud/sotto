@@ -1,0 +1,125 @@
+.ws-orb-picker {
+  box-sizing: border-box;
+  width: min(414px, calc(100% - 24px));
+  max-height: calc(100dvh - 32px);
+  padding: 17px;
+  border: 1px solid #23222517;
+  border-radius: 25px;
+  background: #fbfaf8;
+  color: #232223;
+  box-shadow: 0 8px 44px #15121b27, 0 2px 6px #15121b0c;
+}
+.ws-orb-picker::backdrop {background: #26222d26}
+.ws-orb-picker header {display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px}
+.ws-orb-picker h2 {margin:0; font-size:18px; font-weight:650; letter-spacing:-.035em}
+.ws-orb-done {
+  cursor:pointer; min-height:36px; padding:4px 13px;
+  border:0; border-radius:20px; background:#eae9e5; color:#252525; font-weight:600; font-size:13px
+}
+.ws-orb-arena {
+  display:grid; grid-template-columns:45% 1fr; align-items:center; min-height:130px;
+  background:radial-gradient(ellipse at 19% 55%,#282730,#17171b 70%);
+  color:#fff; border-radius:17px; overflow:hidden
+}
+.ws-orb-feature-cell {display:grid;place-items:center;min-width:0}
+.ws-orb-feature {
+  position:relative; width:calc(86px * var(--sotto-orb-size-factor,1.1));
+  aspect-ratio:1; border-radius:50%;
+}
+.ws-orb-listen {min-width:0;padding:12px 9px 12px 0}
+.ws-orb-listen strong {font-size:20px;font-weight:620;letter-spacing:-.025em}
+.ws-orb-try {display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.ws-orb-try button {
+  appearance:none; border:1px solid #ffffff40; background:transparent; color:#f7f6f4;
+  border-radius:20px; min-height:32px; padding:4px 9px; font:inherit; font-size:12px; cursor:pointer;
+}
+.ws-orb-try button:first-child {background:#ededea;color:#242328;border-color:transparent}
+.ws-orb-try button[aria-pressed="true"] {background:#c9d9ca;color:#12231a;border-color:transparent}
+.ws-orb-feedback {font-size:12px;margin:6px 2px 0;line-height:1.4}
+.ws-orb-feedback:empty {display:none}
+.ws-orb-samples {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:10px}
+.ws-orb-sample {
+  position:relative; display:grid; justify-items:center; align-content:start; gap:6px;
+  min-width:0; padding:2px 2px 6px; border-radius:11px;
+  background:#eeedea; color:#383739; border:1.5px solid transparent; cursor:pointer
+}
+.ws-orb-sample input {position:absolute; width:1px; height:1px; opacity:0; margin:0}
+.ws-orb-sample:has(input:checked) {border-color:#252427; background:#fff}
+.ws-orb-sample:has(input:focus-visible), .ws-orb-done:focus-visible {outline:2px solid #514a89; outline-offset:2px}
+.ws-orb-sample i {
+  position:absolute; right:3px; top:3px; display:grid; place-items:center;
+  width:15px; height:15px; border-radius:50%; background:#fff; color:#202023; opacity:0
+}
+.ws-orb-sample input:checked ~ i {opacity:1}
+.ws-orb-stage {
+  display:grid; width:100%; height:clamp(44px,13vw,62px); place-items:center;
+  border-radius:7px; overflow:hidden; background:#17171b
+}
+.ws-orb-swatch {
+  display:grid; width:min(100%,58px); aspect-ratio:1; place-items:center
+}
+.ws-orb-classics {margin-top:6px}
+.ws-orb-classics summary {
+  width:max-content; padding:6px 3px; color:#5b5860;
+  font-size:12px; font-weight:600; cursor:pointer;
+}
+.ws-orb-classics .ws-orb-samples {grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:3px}
+.ws-orb-particle-options {
+  display:grid; gap:4px; margin-top:13px; padding:9px 10px 4px;
+  border:1px solid #e6e2dd; border-radius:13px;
+}
+.ws-orb-particle-options[hidden] {display:none}
+.ws-orb-particle-controls {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+.ws-orb-particle-options label {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:6px; min-height:38px; margin:0; font-size:13px; font-weight:600;
+}
+.ws-orb-color input, .ws-orb-density select {
+  height:32px; box-sizing:border-box; border:1px solid #dfdce1;
+  border-radius:8px; background:#fff; color:#28252d; cursor:pointer;
+}
+.ws-orb-color input {width:42px; padding:3px; flex:none}
+.ws-orb-color input::-webkit-color-swatch-wrapper {padding:0}
+.ws-orb-color input::-webkit-color-swatch {border:0; border-radius:4px}
+.ws-orb-color input::-moz-color-swatch {border:0; border-radius:4px}
+.ws-orb-density select {max-width:100%; padding:1px 5px; font:inherit; font-weight:500}
+.ws-orb-motion {position:relative; border-top:1px solid #e6e2dd; cursor:pointer}
+.ws-orb-motion input {position:absolute; inset-inline-end:0; width:36px; height:24px; margin:0; opacity:0}
+.ws-orb-motion span {
+  display:flex; align-items:center; width:34px; height:21px; box-sizing:border-box; padding:3px;
+  border-radius:14px; background:#e0dde1; pointer-events:none;
+}
+.ws-orb-motion span::after {
+  content:""; width:15px; aspect-ratio:1; border-radius:50%; background:#fff;
+  box-shadow:0 1px 2px #201f2926;
+}
+.ws-orb-motion input:checked + span {justify-content:flex-end; background:#332848}
+.ws-orb-particle-options :is(input,select):focus-visible, .ws-orb-motion input:focus-visible + span {
+  outline:2px solid #514a89; outline-offset:2px;
+}
+.ws-orb-tuning {display:grid;margin-top:13px}
+.ws-orb-tuning label {display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600}
+.ws-orb-tuning output {font-size:12px;font-weight:500;color:#5b5960;font-variant-numeric:tabular-nums}
+.ws-orb-tuning input {width:100%;height:26px;margin:0 0 4px;accent-color:#302f33;cursor:pointer}
+.ws-orb-try button:focus-visible,.ws-orb-tuning input:focus-visible {outline:2px solid #887fd4;outline-offset:2px}
+.ws-orb-picker footer {display:flex; justify-content:space-between; gap:8px; margin-top:9px}
+.ws-orb-picker footer a {padding:7px 2px; font-size:12px; line-height:1.3; font-weight:550; text-underline-offset:3px}
+.ws-orb-picker footer a:focus-visible {outline:2px solid #514a89; outline-offset:2px}
+.ws-orb-sample-name {font-size:11px; font-weight:600; text-align:center; line-height:1.2;overflow-wrap:anywhere}
+.ws-app .set-orb-row {
+  width:100%; min-height:44px; padding:10px 0 0; border-top:1px solid var(--s-rule);
+  border-radius:0; text-align:start; color:var(--s-ink)
+}
+.set-orb-row > span:first-child {flex:1}
+.set-orb-value {font-size:12px; color:var(--s-muted)}
+@media (max-width:700px) {
+  .ws-orb-picker {
+    position:fixed; inset:auto 0 var(--ws-dock-space);
+    margin:0 auto; max-height:calc(100dvh - var(--ws-dock-space) - 16px); overflow:auto
+  }
+  .ws-orb-picker::backdrop {background:linear-gradient(to top,transparent var(--ws-dock-space),#21202628 180px)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .ws-orb-picker[open] {animation:ws-show-orb-picker .18s ease-out}
+  @keyframes ws-show-orb-picker {from {opacity:0; transform:translateY(5px)} to {opacity:1; transform:none}}
+}

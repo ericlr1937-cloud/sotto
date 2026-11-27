@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f7fb">
+  <title>Sotto</title>
+  <link rel="icon" href="workspace/brand.svg">
+  <script type="module">
+    import { language } from './workspace/locale.js';
+    import './workspace/theme.js';
+    const pages = ['#device', '#team', '#me'];
+    if (window === window.parent) {
+      const target = new URL('./', location.href);
+      target.search = location.search;
+      target.searchParams.delete('embed');
+      target.searchParams.set('lang', language);
+      target.hash = pages.includes(location.hash) ? location.hash : '#device';
+      location.replace(target.href);
+    } else {
+      import('./app.js');
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="team.css">
+  <link rel="stylesheet" href="device.css">
+  <link rel="stylesheet" href="voice-settings.css">
+  <link rel="stylesheet" href="workspace/theme.css">
+</head>
+<body>
+  <main class="device-content">
+    <header class="device-toolbar">
+      <nav class="device-nav"></nav>
+      <button class="header-help icon-btn" data-act="help"><i data-icon="help"></i></button>
+    </header>
+    <section id="device-view" class="view"></section>
+    <section id="team-view" class="view" hidden></section>
+    <section id="me-view" class="view" hidden></section>
+  </main>
+  <dialog id="sheet" aria-labelledby="sheet-title"><div class="sheet-body"><div class="sheet-head"><h2 id="sheet-title"></h2><button class="icon-btn" id="sheet-close"><i data-icon="x"></i></button></div><div id="sheet-content"></div></div></dialog>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+[data-motion-indicator] { position: relative; isolation: isolate }
+.pulse-moving-pill {
+  position: absolute;
+  z-index: 0;
+  border-radius: 999px;
+  transform-origin: left center;
+  pointer-events: none;
+}
+.pm-segments[data-motion-indicator] > button,
+.pd-tabs[data-motion-indicator] > button {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  box-shadow: none;
+  color: white;
+  mix-blend-mode: difference;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.pm-head,.pm-dock,.pm-sheet,.pd-dialog-head,.pd-agent-input) button,
+  :is(.pm-rhythm,.pm-small-card,.pd-export,.pd-round) { transition: scale 130ms ease-out }
+  :is(.pm-head,.pm-dock,.pm-sheet,.pd-dialog-head,.pd-agent-input) button:active,
+  :is(.pm-rhythm,.pm-small-card,.pd-export,.pd-round):active { scale: .98 }
+
+  dialog[data-pulse-phase="opening"]::backdrop { animation: pulse-scrim-in 200ms ease-out }
+  dialog[data-pulse-phase="closing"]::backdrop { animation: pulse-scrim-in 165ms ease-in reverse both }
+  @keyframes pulse-scrim-in { from { opacity: 0 } to { opacity: 1 } }
+}

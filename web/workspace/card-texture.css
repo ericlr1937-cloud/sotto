@@ -1,0 +1,73 @@
+.ws-board .ws-widget:is([data-widget=feature], [data-widget=team], [data-widget=primary], [data-widget=shelf]) .wh-content > .ws-tile,
+.ws-board .wh-content > .ws-assistant {
+  --card-dot: #ffffffb3;
+  --card-dot-fade: radial-gradient(ellipse at 92% 0%, #000 3%, #0009 42%, transparent 76%);
+  isolation: isolate;
+}
+
+.ws-board .ws-widget:is([data-widget=feature], [data-widget=team], [data-widget=primary], [data-widget=shelf]) .wh-content > .ws-tile::before,
+.ws-board .wh-content > .ws-assistant::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  pointer-events: none;
+  border-radius: inherit;
+  background-image: radial-gradient(circle, var(--card-dot) 0 .65px, transparent .92px);
+  background-size: 5px 5px;
+  -webkit-mask-image: var(--card-dot-fade);
+  mask-image: var(--card-dot-fade);
+  opacity: .67;
+}
+
+.ws-board .ws-widget[data-widget=feature] .ws-feature {
+  --card-dot-fade: radial-gradient(ellipse at 85% 9%, #000 4%, #000a 42%, transparent 77%);
+  background:
+    radial-gradient(ellipse at 8% -3%, #8571c5, transparent 65%),
+    radial-gradient(ellipse at 98% 2%, #ba9cdc, transparent 56%),
+    radial-gradient(ellipse at 93% 100%, #b6edff, transparent 69%),
+    linear-gradient(145deg, #897cce 5%, #9babe4 51%, #b2d9f8);
+}
+
+.ws-board .ws-widget .ws-assistant {
+  --card-dot-fade: radial-gradient(ellipse at 97% 19%, #000 7%, #000a 43%, transparent 78%);
+  background:
+    radial-gradient(ellipse at 6% 105%, #ffbd83, transparent 72%),
+    radial-gradient(ellipse at 98% 0%, #f02898, transparent 76%),
+    linear-gradient(148deg, #f899cb, #f35c9c 56%, #ee626d);
+}
+
+.ws-board .ws-widget[data-widget=primary] {
+  --home-card-gradient: radial-gradient(ellipse at 100% 2%, #d4eafa, transparent 56%),
+    radial-gradient(ellipse at 0% 94%, #8d9ee9, transparent 67%),
+    linear-gradient(145deg, #b0c8fa, #8ac8f3 68%, #77acec);
+}
+
+.ws-board .ws-widget[data-widget=team] {
+  --home-card-gradient: radial-gradient(ellipse at 11% 4%, #ffdbd7, transparent 69%),
+    linear-gradient(151deg, #fbbbbb, #f78987 65%, #ee7778);
+}
+
+@media (max-width: 700px) {
+  .ws-board .ws-widget[data-widget=feature] .ws-feature {
+    background:
+      radial-gradient(ellipse at 100% 23%, #966eb8, transparent 61%),
+      radial-gradient(ellipse at 14% 100%, #463361, transparent 67%),
+      linear-gradient(151deg, #7456ae, #634982 58%, #673d87);
+  }
+  .ws-board .ws-widget[data-widget=team] .ws-thread-photo {
+    --card-dot-fade: radial-gradient(ellipse at 99% 90%, #0008, transparent 57%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ws-board:not([data-editing]) .ws-widget:is([data-widget=feature], [data-widget=team], [data-widget=primary], [data-widget=shelf]) .wh-content > .ws-tile::before,
+  .ws-board:not([data-editing]) .wh-content > .ws-assistant::before {
+    animation: ws-card-dot-drift 10s linear infinite;
+  }
+}
+
+@keyframes ws-card-dot-drift {
+  from { background-position: 0 0; }
+  to { background-position: 5px -5px; }
+}

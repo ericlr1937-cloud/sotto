@@ -1,0 +1,27 @@
+.voice-model-settings { display: grid; gap: 7px; min-width: 0; color: var(--ink, #242424); font-size: 13px; font-weight: 560; }
+:is(.set-section, .voice-model-settings, .voice-audio-select) select {
+  appearance: none;
+  min-width: 0;
+  padding-inline-end: 34px;
+  text-overflow: ellipsis;
+  background-image: linear-gradient(45deg, transparent 41%, #383b34 43% 59%, transparent 61%),
+    linear-gradient(-45deg, transparent 41%, #383b34 43% 59%, transparent 61%);
+  background-position: right 17px center, right 12px center;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+.voice-model-settings select, .voice-audio-select select {
+  width: 100%; min-height: 41px; border: 1px solid var(--line, #dedede);
+  border-radius: 12px; background-color: var(--control, #f8f8f8); color: inherit;
+  padding-block: 8px; padding-inline-start: 10px; font: inherit;
+}
+.voice-model-settings select:focus-visible, .voice-audio-select select:focus-visible { outline: 2px solid var(--accent, #303030); outline-offset: 2px; }
+@media (forced-colors: active) {
+  :is(.set-section, .voice-model-settings, .voice-audio-select) select {
+    appearance: auto;
+    padding-inline-end: 10px;
+    background-image: none;
+  }
+}
+.voice-model-help { display: block; margin-top: 6px; font-size: 12px; color: var(--muted, #606060); overflow-wrap: anywhere; }
+.voice-model-help:empty { display: none; }

@@ -1,0 +1,184 @@
+.ws-account-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--s-active);
+  color: var(--s-ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ws-account-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+.ws-account-avatar svg { display: block; }
+
+.ws-account-trigger[data-signed-in] .ws-account-avatar,
+.ws-account-identity .ws-account-avatar {
+  background: var(--s-action);
+  color: #fff;
+}
+
+.ws-account-photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.ws-app .ws-account-photo-actions button {
+  min-height: 44px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  color: var(--s-muted);
+}
+
+.ws-app .ws-account-photo-actions button:hover {
+  background: var(--s-active);
+}
+
+.ws-account-dialog {
+  box-sizing: border-box;
+  width: min(390px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 20px;
+  border: 1px solid var(--s-rule);
+  border-radius: 18px;
+  background: var(--s-surface);
+  color: var(--s-ink);
+  box-shadow: 0 14px 50px #1f20242c;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.ws-account-dialog::backdrop {
+  background: #25263052;
+  backdrop-filter: none;
+}
+
+.ws-account-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 5px;
+}
+
+.ws-account-heading h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 680;
+  line-height: 1.2;
+}
+
+.ws-app .ws-account-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -6px -7px -6px 0;
+  padding: 0;
+  border-radius: 10px;
+  color: var(--s-muted);
+}
+
+.ws-app .ws-account-scope {
+  margin: 0 0 18px;
+  color: var(--s-muted);
+}
+
+.ws-account-form label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ws-account-form label:focus-within {
+  outline: none;
+}
+
+.ws-app .ws-account-form input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 11px;
+  border: 1px solid var(--s-rule);
+  border-radius: 9px;
+  background: var(--s-surface);
+  font-size: 16px;
+}
+
+.ws-app .ws-account-form input[aria-invalid="true"] {
+  border-color: #933a35;
+}
+
+.ws-app .ws-account-dialog :is(.ws-account-submit, .ws-account-switch, .ws-account-signout) {
+  width: 100%;
+  min-height: 44px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 620;
+}
+
+.ws-app .ws-account-dialog .ws-account-submit {
+  margin-top: 14px;
+  background: var(--s-action);
+  color: #fff;
+}
+
+.ws-app .ws-account-switch {
+  margin-top: 4px;
+  color: var(--s-muted);
+}
+
+.ws-account-identity {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--s-control);
+  overflow-wrap: anywhere;
+}
+
+.ws-account-identity .ws-account-avatar {
+  width: 36px;
+  height: 36px;
+  font-size: 14px;
+}
+
+.ws-app .ws-account-dialog .ws-account-signout {
+  margin-top: 14px;
+  border: 1px solid var(--s-rule);
+}
+
+.ws-app .ws-account-error {
+  margin: 0;
+  color: #933a35;
+  font-size: 13px;
+}
+
+.ws-app .ws-account-error:not(:empty) {
+  margin-top: 8px;
+}
+
+@media (hover: hover) {
+  .ws-app .ws-account-dialog :is(.ws-account-close, .ws-account-switch, .ws-account-signout):hover {
+    background: var(--s-active);
+  }
+
+  .ws-app .ws-account-dialog .ws-account-submit:hover {
+    filter: brightness(1.2);
+  }
+}

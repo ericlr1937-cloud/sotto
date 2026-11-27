@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ebebeb">
+  <title>Sotto</title>
+  <link rel="icon" type="image/svg+xml" href="workspace/brand.svg">
+  <style>*{box-sizing:border-box}html,body{margin:0;min-height:100%;width:100%}body{background:#ebebeb;color:#181819;font-family:Inter,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}button,input,select,textarea{font:inherit}a{color:inherit}#app{min-height:100dvh}</style>
+  <link rel="stylesheet" href="pulse/motion.css">
+  <link rel="stylesheet" href="workspace/workspace.css">
+  <link rel="stylesheet" href="workspace/analysis.css">
+  <link rel="stylesheet" href="workspace/content.css">
+  <link rel="stylesheet" href="voice-settings.css">
+  <link rel="stylesheet" href="workspace/theme.css">
+  <link rel="stylesheet" href="workspace/home.css">
+  <link rel="stylesheet" href="workspace/token-usage.css">
+  <link rel="stylesheet" href="workspace/mobile.css">
+  <link rel="stylesheet" href="workspace/mobile-cards.css">
+  <link rel="stylesheet" href="workspace/card-texture.css">
+  <link rel="stylesheet" href="workspace/orb-picker.css">
+  <link rel="stylesheet" href="workspace/workgroups.css">
+  <link rel="stylesheet" href="workspace/assistant-page.css">
+  <link rel="stylesheet" href="workspace/model-profiles.css" data-model-profiles>
+  <link rel="stylesheet" href="workspace/ai-workspace.css">
+  <link rel="stylesheet" href="workspace/drawer.css">
+  <link rel="stylesheet" href="workspace/account.css">
+  <link rel="stylesheet" href="workspace/quick-ai.css">
+  <link rel="stylesheet" href="workspace/quick-capture.css">
+  <link rel="stylesheet" href="workspace/chat-layout.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    if (location.protocol === 'file:') location.replace('http://127.0.0.1:8799/' + location.search + location.hash);
+  </script>
+  <script type="module">
+    const params = new URLSearchParams(location.search);
+    const {mountWorkspace} = await import('./workspace/workspace.js');
+    mountWorkspace(document.querySelector('#app'));
+    if (params.get('preview') === 'orbs') {
+      const {openOrbPicker} = await import('./workspace/orb-picker.js');
+      const trigger = document.querySelector(matchMedia('(max-width:700px)').matches
+        ? '.ws-quick-launch' : '.ws-rail [data-work="view:settings"]');
+      openOrbPicker(trigger);
+    }
+  </script>
+</body>
+</html>

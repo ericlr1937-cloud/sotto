@@ -1,0 +1,10 @@
+.DS_Store
+.env
+.env.*
+.sotto-*
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+dist/
+.playwright-cli/

@@ -1,0 +1,198 @@
+.ws-mask-action-state,
+.ws-mask-mic-compact {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .ws-app:is([data-view=overview],[data-view=device]) {
+    --paper: color-mix(in srgb,var(--s-mobile-paper) 24%,#f4f4f4);
+  }
+
+  .ws-board .ws-widget[data-widget=mask] .ws-mask-card {
+    gap: 13px;
+    overflow: visible;
+    border: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  .ws-board .ws-widget[data-widget=mask] .ws-mask-stage {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-height: clamp(224px, 67vw, 271px);
+    padding: 10px;
+    border: 1px solid var(--home-card-rule);
+    border-radius: var(--tile);
+    box-shadow: inset 0 1px 0 #fff, 0 4px 0 -2px var(--home-card-rule);
+  }
+
+  .ws-board .ws-mask-info {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+
+  .ws-board :is(.ws-device-caption, .ws-mask-status, .ws-mask-action-label, .ws-mask-mic-full) {
+    display: none;
+  }
+
+  .ws-board .ws-mask-info h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .ws-board :is(.ws-mask-action-state, .ws-mask-mic-compact) {
+    display: inline;
+  }
+
+  .ws-board .ws-mask-mic {
+    margin: 0;
+    padding: 6px 8px;
+    border-radius: 20px;
+    background: #fff;
+    color: #393939;
+    font-size: var(--card-detail);
+    line-height: 1.3;
+  }
+
+  .ws-board .ws-mask-mic[data-muted=true] {
+    background: #383838;
+    color: #fff;
+  }
+
+  .ws-app .ws-board .ws-mask-open {
+    gap: 7px;
+    justify-content: center;
+    min-height: 44px;
+    margin: 0 0 0 auto;
+    padding: 6px 12px;
+    border-radius: 24px;
+    background: #232323;
+    font-size: var(--card-detail);
+  }
+
+  .ws-board .ws-mask-info svg {
+    flex: none;
+  }
+
+  .ws-app .ws-board .ws-output {
+    gap: 9px;
+    width: 100%;
+    margin: 0;
+    padding: 7px 9px 7px 8px;
+    border: 1px solid var(--home-card-rule);
+    border-radius: 17px;
+  }
+
+  .ws-board .ws-widget[data-widget=feature] .ws-feature {
+    --feature-grid: #eee6ff50;
+    --feature-detail: #fbf6ff;
+    --feature-focus: #fff;
+    --feature-chart-ink: #fff;
+    --feature-chart-line: #e7d7fd;
+    --feature-chart-fill: #e7d7fd;
+    height: 228px;
+    min-height: 0;
+    padding: 13px 15px 6px;
+    background:
+      radial-gradient(ellipse at 100% 55%, #9a77ba, transparent 66%),
+      radial-gradient(ellipse at 18% 96%, #4c3a6d, transparent 74%),
+      linear-gradient(151deg, #8066b9, #775d98 56%, #754d93);
+    border-color: #8066b9;
+    box-shadow: inset 0 2px 6px #f4e6ffa6, inset 0 0 14px #f4e6ff50, 0 3px 8px #19112808;
+    color: #fff;
+  }
+
+  .ws-board .ws-feature .ws-round {
+    background: #fff;
+    color: #463666;
+  }
+
+  .ws-board .ws-feature .ws-card-head {
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ws-app .ws-board .ws-round {
+    width: 40px;
+    height: 40px;
+  }
+
+  .ws-board .ws-chart-options + .ws-chart-switch button {
+    width: clamp(33px, 9.4vw, 40px);
+    height: 36px;
+  }
+
+  .ws-board .ws-widget[data-widget=primary] {
+    --home-card-gradient: radial-gradient(ellipse at 100% 86%, #b2d9fb, transparent 72%),
+      radial-gradient(ellipse at 0% 71%, #7682ca, transparent 75%),
+      linear-gradient(165deg, var(--home-card-start), var(--home-card-end) 65%, #70a7ea);
+  }
+
+  .ws-board .ws-team .ws-group-avatars .ws-avatar {
+    width: 35px;
+    height: 35px;
+  }
+
+  .ws-board .ws-widget .ws-thread-photo {
+    min-height: 179px;
+    background:
+      linear-gradient(to top,
+        var(--home-card-end) 4%,
+        color-mix(in srgb,var(--home-card-end) 95%,transparent) 25%,
+        color-mix(in srgb,var(--home-card-start) 33%,transparent) 66%,
+        color-mix(in srgb,var(--home-card-start) 12%,transparent) 100%),
+      var(--home-card-end) url("../assets/studio.webp") 50% 28% / cover no-repeat;
+  }
+
+  .ws-board .ws-thread-photo .ws-card-head small {
+    padding: 3px 7px;
+    border-radius: 20px;
+    background: #fff;
+    color: #252323;
+  }
+
+  .ws-board .ws-thread-photo .ws-thread-link .ws-dot {
+    top: -2px;
+    right: -3px;
+    box-shadow: 0 0 0 1.5px #fff;
+  }
+
+  .ws-board .ws-thread-photo .ws-thread-body {
+    justify-content: flex-end;
+  }
+
+  .ws-board .ws-thread-photo .ws-group-avatars .ws-avatar {
+    width: 26px;
+    height: 26px;
+    border-color: var(--home-card-start);
+  }
+
+  .ws-app .ws-board .ws-thread-photo .ws-round {
+    background: #fff;
+    color: #29272d;
+  }
+
+  .ws-board .ws-widget[data-widget=assistant] .wh-content > .ws-assistant {
+    min-height: 88px;
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    gap: 0 12px;
+  }
+
+  .ws-board .ws-assistant .ws-card-head {
+    align-self: center;
+  }
+
+  .ws-board .ws-assistant .ws-ai-links {
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+}

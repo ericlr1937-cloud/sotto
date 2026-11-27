@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>面罩三维预览 · Sotto</title>
+  <link rel="icon" href="/workspace/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/workspace/mask-viewer.css">
+  <script type="module" src="/workspace/mask-viewer.js"></script>
+</head>
+<body>
+  <main class="mask-viewer" data-state="loading" data-mode="assembled" aria-labelledby="viewer-title">
+    <header class="viewer-heading">
+      <h1 id="viewer-title" data-copy="title">面罩三维预览</h1>
+      <p data-copy="scope">示例模型</p>
+    </header>
+
+    <div class="viewer-layout">
+      <section class="model-stage" aria-labelledby="viewer-title">
+        <div class="model-toolbar">
+          <div class="model-modes" role="group" aria-label="模型状态" data-label="mode">
+            <button type="button" data-mode="assembled" aria-pressed="true" data-copy="assembled" disabled>组装</button>
+            <button type="button" data-mode="exploded" aria-pressed="false" data-copy="exploded" disabled>拆解</button>
+          </div>
+          <button class="reset-model" type="button" id="reset-model" disabled>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 11a7.5 7.5 0 1 1 2.2 5.9M4.5 5.5V11H10"/>
+            </svg>
+            <span data-copy="reset">重置视角</span>
+          </button>
+        </div>
+
+        <div class="model-viewport" id="model-viewport">
+          <img class="model-poster" id="model-poster" src="/assets/mask-model/mask-poster.webp" alt="示例面罩的斜前方视图">
+          <div class="model-message" id="model-message">
+            <p id="model-status" role="status">正在加载三维模型…</p>
+            <button type="button" id="retry-model" data-copy="retry" hidden>重试</button>
+          </div>
+        </div>
+
+        <div class="model-help" id="model-help">
+          <p class="model-mouse-hint" data-copy="mouseHint">拖动旋转 · 滚轮缩放 · 点击零件</p>
+          <p class="model-touch-hint" data-copy="touchHint">拖动旋转 · 双指缩放 · 轻点零件</p>
+          <p class="sr-only" data-copy="keyboardHint">使用方向键旋转，加号与减号缩放。也可从零件列表选择。</p>
+        </div>
+      </section>
+
+      <aside class="parts-panel" aria-labelledby="parts-title">
+        <h2 id="parts-title" data-copy="parts">零件</h2>
+        <div class="part-inspection">
+          <div aria-live="polite" aria-atomic="true">
+            <h3 id="part-name" hidden></h3>
+            <p id="part-detail" data-copy="choosePart">点按模型或列表查看零件。</p>
+          </div>
+          <button type="button" class="part-isolation" id="isolate-part" aria-pressed="false" data-copy="isolate" hidden>单独查看</button>
+        </div>
+        <div class="part-groups" id="part-groups"></div>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

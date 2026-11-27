@@ -1,0 +1,373 @@
+.ws-app .ws-drawer-toggle,
+.ws-app .ws-drawer-close {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 12px;
+  color: var(--s-ink);
+}
+
+.ws-rail-tooltip {
+  display: none;
+}
+
+.ws-app .ws-side .ws-nav:focus-visible {
+  outline-offset: -2px;
+}
+
+.ws-app .ws-drawer-dialog {
+  padding: 0;
+  border: 0;
+  color: var(--s-ink);
+  background: var(--s-surface);
+}
+
+@media (hover: hover) {
+  .ws-app :is(.ws-drawer-toggle, .ws-drawer-close):hover {
+    background: var(--s-active);
+  }
+}
+
+@media (min-width: 701px) {
+  .ws-app[data-workspace-drawer] {
+    --ws-rail-width: 60px;
+    --ws-rail-surface: color-mix(in srgb, var(--s-paper) 54%, var(--s-surface));
+  }
+
+  .ws-app[data-workspace-drawer] .ws-top {
+    padding-inline-start: 16px;
+  }
+
+  .ws-app[data-workspace-drawer] .ws-top::before {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    z-index: -1;
+    width: var(--ws-rail-width);
+    border-inline-end: 1px solid var(--s-rule);
+    background: var(--ws-rail-surface);
+    content: '';
+  }
+
+  .ws-app[data-workspace-drawer] .ws-brand {
+    gap: 25px;
+  }
+
+  .ws-app[data-workspace-drawer] .ws-layout {
+    grid-template-columns: var(--ws-rail-width) minmax(0, 1fr);
+    min-height: calc(100dvh - 62px);
+  }
+
+  .ws-app[data-workspace-drawer] .ws-main {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .ws-app .ws-rail {
+    position: sticky;
+    top: 62px;
+    z-index: 6;
+    display: flex;
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+    align-items: center;
+    height: calc(100dvh - 62px);
+    padding: 14px 0 11px;
+    border-inline-end: 1px solid var(--s-rule);
+    background: var(--ws-rail-surface);
+    overflow: visible;
+  }
+
+  .ws-rail-links,
+  .ws-rail-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .ws-rail-footer {
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  .ws-app .ws-rail :is(.ws-nav, .ws-account-trigger) {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 40px;
+    height: 40px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border-radius: 11px;
+    color: var(--s-muted);
+  }
+
+  .ws-app .ws-rail :is(.ws-nav, .ws-account-trigger):is(:hover, :focus-visible) {
+    color: var(--s-ink);
+    background: var(--s-active);
+  }
+
+  .ws-app .ws-rail .ws-nav[aria-current="page"] {
+    color: var(--s-action);
+    background: var(--s-active);
+  }
+
+  .ws-rail .ws-nav svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .ws-rail [data-work="view:overview"][aria-current="page"] svg {
+    fill: currentColor;
+  }
+
+  .ws-rail .ws-nav > span:not(.ws-rail-tooltip),
+  .ws-rail .ws-account-label {
+    display: none;
+  }
+
+  .ws-app .ws-rail .ws-dot {
+    top: -2px;
+    right: -3px;
+    width: 6px;
+    height: 6px;
+    box-shadow: 0 0 0 2px var(--ws-rail-surface);
+  }
+
+  .ws-rail-tooltip {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: calc(100% + 11px);
+    z-index: 1;
+    display: block;
+    visibility: hidden;
+    padding: 5px 9px;
+    transform: translateY(-50%);
+    border-radius: 7px;
+    background: var(--s-action);
+    color: #fff;
+    opacity: 0;
+    pointer-events: none;
+    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 550;
+    line-height: 1.4;
+  }
+
+  .ws-rail:not([data-tooltip-dismissed]) button:focus-visible > .ws-rail-tooltip {
+    visibility: visible;
+    opacity: 1;
+  }
+
+}
+
+@media (min-width: 701px) and (max-height: 460px) {
+  .ws-app .ws-rail {
+    padding-block: 7px;
+  }
+  .ws-rail-links,
+  .ws-rail-footer {
+    gap: 3px;
+  }
+  .ws-app .ws-rail :is(.ws-nav, .ws-account-trigger) {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (min-width: 701px) and (max-height: 375px) {
+  .ws-rail-links {
+    width: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+}
+
+@media (min-width: 701px) and (hover: hover) {
+  .ws-rail:not([data-tooltip-dismissed]) button:hover > .ws-rail-tooltip {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+@media (min-width: 701px) and (prefers-reduced-motion: no-preference) {
+  .ws-rail-tooltip {
+    transition: opacity 90ms ease, visibility 90ms;
+  }
+
+  .ws-rail button:hover:not(:focus-visible) > .ws-rail-tooltip {
+    transition-delay: 140ms;
+  }
+}
+
+@media (max-width: 700px) {
+  :root:has(.ws-drawer-dialog:modal) {
+    overflow: hidden;
+  }
+
+  .ws-app .ws-top {
+    padding-inline: 12px;
+  }
+
+  .ws-app :is(.ws-drawer-toggle, .ws-drawer-close) {
+    width: 44px;
+    height: 44px;
+  }
+
+  .ws-app .ws-drawer-dialog {
+    position: fixed;
+    inset: 0 auto 0 0;
+    margin: 0;
+    width: min(320px, calc(100vw - 48px));
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0 25px 25px 0;
+    overscroll-behavior: contain;
+  }
+
+  .ws-app .ws-drawer-dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ws-app .ws-drawer-dialog::backdrop {
+    background: rgb(19 23 30 / .4);
+  }
+
+  .ws-drawer-header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    padding: max(12px, env(safe-area-inset-top)) 16px 8px 23px;
+    border-bottom: 1px solid var(--s-rule);
+  }
+
+  .ws-app .ws-drawer-header h2 {
+    font-size: 15px;
+    font-weight: 680;
+  }
+
+  .ws-app .ws-drawer-dialog .ws-side {
+    position: static;
+    display: flex;
+    min-height: 0;
+    height: auto;
+    flex: 1;
+    padding: 12px 15px max(15px, env(safe-area-inset-bottom));
+    border: 0;
+    overflow: hidden;
+  }
+
+  .ws-drawer-dialog .ws-rail-links {
+    padding: 0 3px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .ws-drawer-dialog .ws-rail-footer {
+    margin-top: auto;
+    flex: none;
+    padding: 8px 3px 0;
+    border-top: 1px solid var(--s-rule);
+  }
+
+  .ws-app .ws-drawer-dialog .ws-account-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 5px 10px;
+    border-radius: 14px;
+    color: var(--s-ink);
+    font-size: 14px;
+    font-weight: 650;
+    text-align: start;
+  }
+
+  .ws-drawer-dialog .ws-account-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 355px) {
+  .ws-app .ws-top > span {
+    display: none;
+  }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .ws-app .ws-drawer-dialog[open] {
+    animation: ws-drawer-in 210ms cubic-bezier(.2, 0, 0, 1);
+  }
+
+  .ws-app .ws-drawer-dialog[open]::backdrop {
+    animation: ws-drawer-scrim 180ms ease-out;
+  }
+
+  @supports (transition-behavior: allow-discrete) {
+    .ws-app .ws-drawer-dialog {
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: transform 160ms ease-out, opacity 160ms ease-out,
+        display 160ms allow-discrete, overlay 160ms allow-discrete;
+    }
+
+    .ws-app .ws-drawer-dialog[open] {
+      animation: none;
+      opacity: 1;
+      transform: translateX(0);
+      transition-duration: 210ms;
+      transition-timing-function: cubic-bezier(.2, 0, 0, 1);
+    }
+
+    .ws-app .ws-drawer-dialog::backdrop {
+      background: transparent;
+      transition: background-color 180ms ease-out,
+        display 180ms allow-discrete, overlay 180ms allow-discrete;
+    }
+
+    .ws-app .ws-drawer-dialog[open]::backdrop {
+      animation: none;
+      background: rgb(19 23 30 / .4);
+    }
+
+    .ws-app .ws-drawer-dialog:not([open]),
+    .ws-app .ws-drawer-dialog:not([open])::backdrop {
+      pointer-events: none;
+    }
+
+    @starting-style {
+      .ws-app .ws-drawer-dialog[open] {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+
+      .ws-app .ws-drawer-dialog[open]::backdrop {
+        background: transparent;
+      }
+    }
+  }
+}
+
+@keyframes ws-drawer-in {
+  from { opacity: 0; transform: translateX(-20px); }
+}
+
+@keyframes ws-drawer-scrim {
+  from { background: transparent; }
+}

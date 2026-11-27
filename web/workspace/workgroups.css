@@ -1,0 +1,42 @@
+.wg-toolbar {display:flex;align-items:center;justify-content:space-between;gap:4px;padding:5px 6px 3px}
+.wg-toolbar h2 {margin:0;color:var(--s-ink);font-size:16px}
+.wg-actions-row {display:flex;align-items:center;gap:2px}
+.ws-app .wg-new {display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 8px;border-radius:9px;color:var(--s-chart);font-size:12px;font-weight:620}
+.ws-app .wg-new:hover {background:var(--s-soft)}
+.ws-app .wg-icon,.wc-panel .wg-icon {display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:10px;color:var(--s-muted);background:transparent}
+.ws-app .wg-icon:hover,.wc-panel .wg-icon:hover {background:var(--s-soft);color:var(--s-ink)}
+.wg-filters {display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:thin;padding:4px 5px 8px;margin-bottom:3px}
+.ws-app .wg-filter {display:inline-flex;align-items:center;gap:5px;flex:none;max-width:100%;min-height:36px;padding:6px 10px;border-radius:9px;color:var(--s-muted);font-size:12px}
+.wg-filter span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wg-filter svg {flex:none}
+.ws-app .wg-filter:is(:hover,[aria-pressed=true]) {background:var(--s-soft);color:var(--s-ink)}
+.wg-filter[aria-pressed=true] {font-weight:650}
+.wg-empty {padding:23px 10px;color:var(--s-muted);text-align:center;font-size:13px}
+.ws-chat-detail>.wg-empty {display:grid;place-content:center;height:100%;padding:24px}
+.wc-header-actions:has(.wg-chat-move) {display:flex;align-items:center;gap:2px}
+.wg-dialog {
+  width:min(400px,calc(100vw - 24px));max-height:90dvh;padding:20px;border:1px solid var(--s-rule);
+  border-radius:18px;background:var(--s-surface,#fff);color:var(--s-ink);box-shadow:0 14px 50px #1f20242c;
+  box-sizing:border-box;font:400 14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+}
+.wg-dialog::backdrop {background:#25263045}
+.wg-dialog h2 {margin:0 0 16px;font-size:19px;overflow-wrap:anywhere}
+.wg-dialog label {display:block;margin:0 0 6px;color:var(--s-muted)}
+.wg-dialog [hidden] {display:none}
+.wg-dialog :is(input,select) {box-sizing:border-box;width:100%;min-height:42px;padding:7px 10px;border:1px solid var(--s-rule);border-radius:9px;font:inherit;font-size:16px;background:var(--s-surface,#fff);color:var(--s-ink)}
+.wg-dialog :focus-visible,.wg-filters :focus-visible {outline:2px solid var(--s-chart);outline-offset:1px}
+.wg-dialog .wg-confirm {margin:0 0 14px;overflow-wrap:anywhere}
+.wg-dialog .wg-feedback {margin:7px 0;color:#8b342f}
+.wg-feedback:empty {display:none}
+.wg-actions {display:flex;justify-content:flex-end;align-items:center;gap:6px;flex-wrap:wrap;margin-top:17px}
+.wg-dialog button {font:inherit;min-height:40px;padding:6px 12px;border:0;border-radius:8px;cursor:pointer;background:var(--s-soft);color:var(--s-ink)}
+.wg-dialog button:disabled {opacity:.55;cursor:default}
+.wg-dialog .wg-remove {margin-inline-end:auto;background:transparent;color:#8b342f}
+.wg-dialog .wg-save {background:var(--s-action,var(--s-chart));color:#fff}
+@media(max-width:700px) {
+  .wg-toolbar {padding-inline:8px}
+  .ws-app .wg-icon,.wc-panel .wg-icon,.ws-app .wg-filter,.ws-app .wg-new {min-height:44px}
+}
+@media(max-width:420px) {
+  .wc-layout[data-kind=conversation] .wc-head:has(.wg-chat-move) {padding-inline:14px;gap:8px}
+}

@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Sotto AI 快照",
+  "description": "从右键菜单分析选中的文字，或总结当前网页。",
+  "version": "1.1.1",
+  "minimum_chrome_version": "120",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6CEBA9RqPl0Mv2zmyqWo7nAt4YXXZRZ0u66FtyiLCBXe+R66gSPc9hOXu1hajosb5hIzbdCYAf3Df6qm+Lp6ojO1nlYrIWAIKXRy1WExQzucARE8zTsR2VXkl77a7XfaOtmtFSWWW94AzuaZnJSjU06cgy/uNh3VW3wxTcuA3lGN7vJKg49TaoJHVBK/g/2hffvWtazzuTi57NEUuGe7PcJ6b5YtAYzGjVIWjYBhmXI2EUpbXdo1r+qbDtzSr1ce3a5Wr3Uby7ICLDc3hAzBzjKgyp8CCR8jnGI7tVn+cLIXxTqFj5IcrxLIbIqW5v1nQcOZXWPqgDt266YgJ2F9VwIDAQAB",
+  "permissions": ["activeTab", "contextMenus", "scripting"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "打开 Sotto AI 快照"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src http://127.0.0.1:8799"
+  }
+}

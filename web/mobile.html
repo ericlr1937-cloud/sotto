@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sotto · 手机预览</title>
+  <link rel="icon" type="image/svg+xml" href="workspace/brand.svg">
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%}body{background:#dededf;display:grid;place-items:center}
+    iframe{display:block;background:#ebebeb;width:min(390px,100vw);height:min(844px,calc(100dvh - 32px));border:0;border-radius:32px;box-shadow:0 8px 55px #22232929}
+    @media(max-width:620px){iframe{border-radius:0;box-shadow:none;width:100%;height:100dvh}}
+  </style>
+</head>
+<body>
+  <iframe title="手机版预览" allow="microphone; clipboard-write"></iframe>
+  <script>
+    const params = new URLSearchParams(location.search);
+    if (location.protocol === 'file:') location.replace('http://127.0.0.1:8799/mobile.html' + location.search + location.hash);
+    const target = new URL('./', location.href);
+    target.search = location.search;
+    target.hash = location.hash || (params.get('app') === 'voice' ? '#device' : '');
+    if (params.get('reference') === 'pulse') target.searchParams.set('view', 'mobile');
+    const frame = document.querySelector('iframe');
+    frame.src = target;
+    frame.onload = () => {
+      const embedded = frame.contentDocument?.documentElement;
+      if (!embedded) return;
+      document.documentElement.lang = embedded.lang;
+      frame.title = embedded.lang.startsWith('en') ? 'Mobile preview' : '手机版预览';
+      document.title = 'Sotto · ' + frame.title;
+      function syncAddress() {
+        const inner = new URL(frame.contentWindow.location.href);
+        const outer = new URL(location.href);
+        const language = inner.searchParams.get('lang');
+        if (language) outer.searchParams.set('lang',language);
+        const capture = inner.searchParams.get('capture');
+        if (capture) outer.searchParams.set('capture',capture);
+        else outer.searchParams.delete('capture');
+        outer.hash = inner.hash;
+        history.replaceState(null,'',outer);
+      }
+      syncAddress();
+      frame.contentWindow.addEventListener('hashchange',syncAddress);
+    };
+  </script>
+</body>
+</html>
