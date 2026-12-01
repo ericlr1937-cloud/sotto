@@ -6,6 +6,23 @@ Sotto 是一个开源 Mac 工作台。单击桌面悬浮球就能问 AI，随时
 
 [下载 Apple 芯片版](https://github.com/ericlr1937-cloud/sotto/releases/latest)
 
+## 双端界面
+
+| 桌面工作台 | 手机浏览器预览 |
+| --- | --- |
+| <img src="./docs/images/desktop.png" width="700" alt="Sotto 桌面首页，有设备、团队对话和最近工作"> | <img src="./docs/images/mobile.png" width="235" alt="手机尺寸的 Sotto 首页，有设备控制和底部导航"> |
+| 从首页查看设备、打开草稿或回到团队对话。 | 在运行 Sotto 的 Mac 浏览器里体验手机尺寸的布局。 |
+
+**第一次可以这样试**
+
+1. 配置一个模型后，按 **Option–Shift–Space** 调出桌面悬浮球，问一个简短问题。
+2. 按 **Control–Shift–D** 开始录音，再按一次用已经配置的本地语音模型转写，查看文字。
+3. 回到工作台整理一份笔记，或给 Sotto AI 附上一份小 CSV，让它总结数据，再到「数据分析」看对应的 AI 请求记录。
+
+项目来自共享工位里的私密语音面罩概念。公开版用演示面罩展示交互，可在 3D 查看器里旋转、拆解部件，团队区也内置了演示内容。
+
+![Sotto 设备查看器中的演示面罩拆解](./docs/images/mask-viewer.png)
+
 ## 安装并打开
 
 1. 使用搭载 Apple 芯片、运行 macOS 13 或更新版本的 Mac。先安装 Python 3.11 或更新版本。App 依次在 `/opt/homebrew/bin`、`/usr/local/bin`、`/usr/bin` 查找 Python。使用 Pi 对话和文件工具需要 Node.js 22.19 或更新版本。
@@ -44,6 +61,45 @@ bash mac-quick-ai/build.sh
 ```
 
 构建产物在 `dist/Sotto Quick AI.app`。单独调试网页时，可用 `python3 server.py` 在本机启动 8799 端口。若 Mac App 已占用该端口，先退出 App。
+
+## 系统怎么运行
+
+```mermaid
+flowchart LR
+    Mac["Mac 菜单栏与悬浮球"] --> Server["Mac 本机 Python 服务"]
+    Desktop["桌面浏览器工作台"] --> Server
+    Mobile["手机浏览器预览"] --> Server
+    Server --> Speech["本地语音模型"]
+    Server --> Models["已配置的模型服务"]
+    Server --> Pi["可选的 Pi 助手运行时"]
+    Pi --> Models
+    Server --> Records["本机设置与请求元数据"]
+```
+
+| 模块 | 源码入口 | 负责什么 |
+| --- | --- | --- |
+| Mac 应用 | [`mac-quick-ai/`](./mac-quick-ai) | 菜单栏、悬浮球、全局快捷键与内嵌工作台。 |
+| 网页界面 | [`web/`](./web) | 双端布局、模型设置、笔记、图表和演示面罩查看器。 |
+| Python 服务 | [`server.py`](./server.py) | 提供网页并处理转写、助手、分析、设置等请求。 |
+| 语音与助手 | [`local_dictation.py`](./local_dictation.py)、[`pi-assistant/`](./pi-assistant) | 本地语音转写，以及可选的 Pi 模型调用与文件工具。 |
+
+**常用接口**
+
+| 接口 | 用途 |
+| --- | --- |
+| `GET /api/health` | 检查本机服务是否运行。 |
+| `POST /api/transcribe` | 把录音交给已选的本地语音模型转写。 |
+| `POST /api/assistant/attachment` | 在 Mac 上提取 PDF 或 XLSX 附件里的文字。 |
+| `POST /api/assistant` | 发起助手请求并流式返回回复。 |
+| `GET /api/ai/requests` | 读取「数据分析」中最近的请求元数据。 |
+
+**从界面跟踪一次请求**
+
+1. 在 Sotto AI 附上一份 CSV，请它总结。浏览器会读取 CSV 文本。若附件为 PDF 或 XLSX，Mac 本机服务通过 `/api/assistant/attachment` 提取文字。
+2. 点击发送后，界面把提取的文字作为上下文一并发给 `/api/assistant`。服务调用选定的模型，再逐行返回 JSON 事件，界面随之更新回复。
+3. 打开「数据分析 → AI 请求记录」，可以看到这次调用的模型、结果状态和耗时。
+
+语音转写在 Mac 上执行。若主动选择云端模型处理文字或文件，模型服务商会收到本次发送的提示词和上下文。
 
 Sotto 源码采用 [MIT 许可证](./LICENSE)。随应用分发的第三方代码保留各自的许可证，包括 [3D 查看器](./web/vendor/mask-viewer/README.md)、[悬浮球样式](./web/vendor/voiceorbs/README.md)和 [Pi 依赖](./third-party/pi/README.md)。
 

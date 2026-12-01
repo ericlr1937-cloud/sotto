@@ -6,6 +6,23 @@ Sotto is an open-source Mac workspace for quick AI questions, voice dictation, w
 
 [Download for Apple silicon](https://github.com/ericlr1937-cloud/sotto/releases/latest)
 
+## See Sotto in use
+
+| Desktop workspace | Mobile browser preview |
+| --- | --- |
+| <img src="./docs/images/desktop.png" width="700" alt="Sotto desktop dashboard with device controls, team conversations, and recent work"> | <img src="./docs/images/mobile.png" width="235" alt="Sotto at phone width, with device controls and bottom navigation"> |
+| Open a draft, check a device, or come back to a conversation from the dashboard. | Try the same workspace at phone width. The preview runs in a browser on the Mac hosting Sotto. |
+
+**Try a first workflow**
+
+1. Open the desktop orb with **Option–Shift–Space** and ask a short question after configuring a model.
+2. Press **Control–Shift–D** to record. Press it again to transcribe with a configured local speech model, then review the text.
+3. Open the workspace to organize a note or attach a small CSV. Ask Sotto AI to summarize the data, then inspect the result and the AI request log.
+
+The project grew out of a speech-privacy mask concept for shared workspaces. The public build includes a sample mask you can rotate and take apart in the viewer, along with sample team content.
+
+![Exploded sample mask in the Sotto device viewer](./docs/images/mask-viewer.png)
+
 ## Install and open
 
 1. Use a Mac with Apple silicon running macOS 13 or later. Install Python 3.11 or later first. The app looks for Python in `/opt/homebrew/bin`, `/usr/local/bin`, and `/usr/bin`, in that order. To use Pi chat and file tools, also install Node.js 22.19 or later.
@@ -44,6 +61,45 @@ bash mac-quick-ai/build.sh
 ```
 
 The app is built at `dist/Sotto Quick AI.app`. For web development, `python3 server.py` starts the loopback preview on port 8799. Quit the Mac app first if it already owns that port.
+
+## How it fits together
+
+```mermaid
+flowchart LR
+    Mac["macOS menu bar and orb"] --> Server["Python service on the Mac"]
+    Desktop["Desktop browser workspace"] --> Server
+    Mobile["Mobile browser preview"] --> Server
+    Server --> Speech["Local speech model"]
+    Server --> Models["Configured model provider"]
+    Server --> Pi["Optional Pi assistant runtime"]
+    Pi --> Models
+    Server --> Records["Local settings and request metadata"]
+```
+
+| Part | Where to start | What it does |
+| --- | --- | --- |
+| macOS app | [`mac-quick-ai/`](./mac-quick-ai) | Menu bar, orb, global shortcuts, and embedded workspace. |
+| Web interface | [`web/`](./web) | Desktop and mobile layouts, model settings, notes, charts, and the demo mask viewer. |
+| Local service | [`server.py`](./server.py) | Serves the UI and routes transcription, assistant, analysis, and settings requests. |
+| Speech and assistant | [`local_dictation.py`](./local_dictation.py), [`pi-assistant/`](./pi-assistant) | Local speech transcription and the optional Pi runtime for model calls and file tools. |
+
+**Selected API routes**
+
+| Endpoint | Used for |
+| --- | --- |
+| `GET /api/health` | Check that the local service responds. |
+| `POST /api/transcribe` | Transcribe audio with the selected local speech engine. |
+| `POST /api/assistant/attachment` | Extract text from a PDF or XLSX attachment on the Mac. |
+| `POST /api/assistant` | Send an assistant request and stream the reply. |
+| `GET /api/ai/requests` | Read recent request metadata for the Analytics view. |
+
+**Follow one request from the interface to the log**
+
+1. In Sotto AI, attach a CSV and ask for a summary. The browser reads the CSV as text. For PDF or XLSX, the Mac service extracts the text through `/api/assistant/attachment`.
+2. When you send the message, the interface includes the extracted text in the context sent to `/api/assistant`. The service calls the selected model and streams newline-delimited JSON back to the interface.
+3. Open **Analytics → AI request log** to see metadata for the same request, including the model, outcome, and latency.
+
+Local transcription and cloud AI use different paths. Your speech model runs on the Mac. If you choose a cloud model for an assistant request, the provider receives the prompt and the context you send.
 
 Sotto’s source is available under the [MIT license](./LICENSE). Bundled third-party packages keep their own licenses, including the [viewer](./web/vendor/mask-viewer/README.md), [orb styles](./web/vendor/voiceorbs/README.md), and [Pi dependencies](./third-party/pi/README.md).
 
